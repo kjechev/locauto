@@ -14,6 +14,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import com.kzhechev.locauto.R
 import com.kzhechev.locauto.core.calc.CostCategory
 import com.kzhechev.locauto.core.calc.ReminderStatus
+import com.kzhechev.locauto.core.format.DateFormatter
 import com.kzhechev.locauto.core.format.NumberFormatter
 import com.kzhechev.locauto.core.model.EnergyType
 import com.kzhechev.locauto.core.model.EntryType
@@ -23,6 +24,7 @@ import com.kzhechev.locauto.core.model.TireAction
 import com.kzhechev.locauto.core.model.TireSeason
 import com.kzhechev.locauto.data.backup.BackupError
 import com.kzhechev.locauto.data.db.EntryFull
+import com.kzhechev.locauto.data.db.ReminderEntity
 import com.kzhechev.locauto.data.db.TireSetEntity
 import kotlin.math.abs
 
@@ -163,6 +165,13 @@ fun entryTitle(res: Resources, full: EntryFull, tireSets: List<TireSetEntity>): 
         EntryType.EXPENSE -> full.expense?.let { res.getString(it.category.label) }
         EntryType.ODOMETER -> null
     } ?: type
+}
+
+/** When a reminder is due, for example "16 Dec 2027 or 130,000 km". */
+fun reminderDueText(res: Resources, reminder: ReminderEntity): String {
+    val date = reminder.dueDate?.let { DateFormatter.format(it) }
+    val km = reminder.dueOdometer?.let { kmText(res, it) }
+    return if (date != null && km != null) res.getString(R.string.date_or_km, date, km) else date ?: km.orEmpty()
 }
 
 /** For example "12 days left · 800 km left (≈ 20 days)". */

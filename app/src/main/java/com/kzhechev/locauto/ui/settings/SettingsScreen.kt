@@ -338,6 +338,10 @@ fun SettingsScreen(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewMo
             SectionCard(stringResource(R.string.about)) {
                 LabelValue(stringResource(R.string.version), BuildConfig.VERSION_NAME)
                 Text(stringResource(R.string.about_text), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(
+                    stringResource(R.string.about_sources), style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         }
     }

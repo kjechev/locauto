@@ -280,6 +280,7 @@ class BackupManager @Inject constructor(
             expenses = dao.expenses().map { it.toDto() },
             attachments = dao.attachments().map { it.toDto() },
             reminders = dao.reminders().map { it.toDto() },
+            obdReadings = dao.obdReadings().map { it.toDto() },
         )
     }
 
@@ -297,6 +298,7 @@ class BackupManager @Inject constructor(
         dao.insertExpenses(data.expenses.map { it.toEntity() })
         dao.insertAttachments(data.attachments.map { it.toEntity() })
         dao.insertReminders(data.reminders.map { it.toEntity() })
+        dao.insertObdReadings(data.obdReadings.map { it.toEntity() })
     }
 
     private suspend fun deleteOrphanPhotos() {

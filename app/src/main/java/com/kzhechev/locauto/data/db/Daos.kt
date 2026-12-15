@@ -112,6 +112,21 @@ interface ReminderDao {
     suspend fun delete(id: Long)
 }
 
+@Dao
+interface ObdDao {
+    @Query("SELECT * FROM obd_reading WHERE vehicleId = :vehicleId ORDER BY takenAt DESC, id DESC LIMIT 1")
+    fun observeLast(vehicleId: Long): Flow<ObdReadingEntity?>
+
+    /** The newest reading that later ones can be measured from. */
+    @Query(
+        "SELECT * FROM obd_reading WHERE vehicleId = :vehicleId AND odometer IS NOT NULL " +
+            "AND kmSinceCleared IS NOT NULL ORDER BY takenAt DESC, id DESC LIMIT 1",
+    )
+    suspend fun lastWithOdometer(vehicleId: Long): ObdReadingEntity?
+
+    @Insert suspend fun insert(reading: ObdReadingEntity): Long
+}
+
 /** Whole-table access for backup and restore only. */
 @Dao
 interface BackupDao {
@@ -127,6 +142,8 @@ interface BackupDao {
     @Query("SELECT * FROM attachment ORDER BY id") suspend fun attachments(): List<AttachmentEntity>
     @Query("SELECT * FROM reminder ORDER BY id") suspend fun reminders(): List<ReminderEntity>
 
+    @Query("SELECT * FROM obd_reading ORDER BY id") suspend fun obdReadings(): List<ObdReadingEntity>
+
     /** Everything else hangs off a vehicle and goes with it. */
     @Query("DELETE FROM vehicle") suspend fun deleteEverything()
 
@@ -141,6 +158,7 @@ interface BackupDao {
     @Insert suspend fun insertExpenses(items: List<ExpenseDetailsEntity>)
     @Insert suspend fun insertAttachments(items: List<AttachmentEntity>)
     @Insert suspend fun insertReminders(items: List<ReminderEntity>)
+    @Insert suspend fun insertObdReadings(items: List<ObdReadingEntity>)
 
     @Query("SELECT filePath FROM attachment UNION SELECT photoPath FROM vehicle WHERE photoPath IS NOT NULL")
     suspend fun referencedPhotos(): List<String>

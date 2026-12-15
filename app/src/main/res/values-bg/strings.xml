@@ -135,7 +135,6 @@
     <string name="consumption">Разход на гориво</string>
     <string name="consumption_empty">Показва се след две зареждания до горе.</string>
     <string name="average_of">%1$s, средно</string>
-    <string name="last_of">%1$s, последно</string>
     <string name="cost_per_100_of">%1$s, цена за 100 км</string>
     <string name="cost_per_100_combined">Общо цена за 100 км</string>
     <string name="costs">Разходи</string>
@@ -335,6 +334,84 @@
     <string name="no_file_picker">Не е намерено приложение за избор на файлове.</string>
     <string name="channel_reminders">Напомняния</string>
     <string name="channel_backup">Проблеми с архивирането</string>
+
+    <!-- Catalog -->
+    <string name="catalog_open">Намери колата в каталога</string>
+    <string name="catalog_make">Изберете марка</string>
+    <string name="catalog_search_make">Търсене, например Opel</string>
+    <string name="catalog_search_model">Търсене, например Astra</string>
+    <string name="catalog_search_engine">Търсене, например 1.7 дизел</string>
+    <string name="catalog_note">Официални данни за коли, продавани във Франция през 2001–2015 г. и днес. Няма я? Върнете се и въведете данните сами.</string>
+    <string name="horsepower">%1$d к.с.</string>
+    <string name="unit_hp">к.с.</string>
+    <string name="gearbox_manual">ръчна</string>
+    <string name="gearbox_automatic">автоматик</string>
+    <string name="engine">Двигател</string>
+    <string name="power">Мощност</string>
+    <string name="rated_consumption">Разход по каталог</string>
+
+    <!-- OBD2 -->
+    <string name="obd_short">OBD2</string>
+    <string name="odometer_short">Пробег</string>
+    <string name="obd_title">OBD2 синхронизация</string>
+    <string name="obd_permission_title">Достъп до Bluetooth</string>
+    <string name="obd_permission_text">LocAuto го използва само за връзка с вашия OBD2 адаптер и само когато натиснете бутона. Android го нарича „устройства наблизо“.</string>
+    <string name="obd_bluetooth_off">Bluetooth е изключен</string>
+    <string name="obd_turn_on">Включи</string>
+    <string name="obd_ready">Включете адаптера в колата и дайте контакт.</string>
+    <string name="obd_connecting">Свързване с адаптера…</string>
+    <string name="obd_starting">Търсене на компютъра на колата…</string>
+    <string name="obd_reading">Четене на данни…</string>
+    <string name="obd_faults">Проверка за кодове за грешки…</string>
+    <string name="obd_sync">Синхронизирай</string>
+    <string name="obd_adapter">Адаптер</string>
+    <string name="obd_no_devices">Още няма сдвоени устройства.</string>
+    <string name="obd_pair">Отвори настройките за Bluetooth</string>
+    <string name="obd_pair_hint">Първо сдвоете адаптера там. ПИН кодът обикновено е 1234 или 0000. Wi-Fi и Bluetooth LE адаптери не се поддържат.</string>
+    <string name="obd_car_silent">Колата не отговаря</string>
+    <string name="obd_car_silent_hint">Адаптерът работи, но колата мълчи. Дайте контакт и опитайте пак.</string>
+    <string name="obd_no_connection">Няма връзка</string>
+    <string name="obd_no_connection_hint">Проверете дали адаптерът е включен и дали друго приложение не го използва, и опитайте пак.</string>
+    <string name="obd_odometer_car">Прочетен от колата.</string>
+    <string name="obd_odometer_estimate">Изчислен от изминатото след последната синхронизация. Сравнете го с таблото.</string>
+    <string name="obd_odometer_first">Тази кола не споделя километража си. Въведете го веднъж от таблото и следващата синхронизация ще го изчисли.</string>
+    <string name="obd_odometer_none">Тази кола не споделя километража си. Въведете го от таблото.</string>
+    <string name="obd_odometer_lower">По-малък от последния записан</string>
+    <string name="obd_values">Данни от колата</string>
+    <string name="obd_fault_codes">Кодове за грешки</string>
+    <string name="obd_light_on">Лампата за двигателя свети.</string>
+    <string name="obd_codes_stored">Има записани кодове за грешки.</string>
+    <string name="obd_codes_unknown">Колата не съобщи дали има кодове за грешки.</string>
+    <string name="obd_codes_none">Няма кодове за грешки.</string>
+    <string name="obd_pending">Още непотвърдени: %1$s</string>
+    <string name="obd_codes_hint">Потърсете кода заедно с модела на колата или го покажете на монтьор.</string>
+    <string name="obd_voltage">Напрежение на акумулатора</string>
+    <string name="volts">%1$s V</string>
+    <string name="degrees">%1$d °C</string>
+    <string name="obd_fuel_level">Ниво на горивото</string>
+    <string name="obd_coolant">Охладителна течност</string>
+    <string name="obd_oil">Двигателно масло</string>
+    <string name="obd_ambient">Външна температура</string>
+    <string name="obd_since_cleared">Изминати след изчистване на грешки</string>
+    <string name="obd_with_light">Изминати със светеща лампа</string>
+    <string name="obd_no_values">Колата не сподели други данни.</string>
+    <string name="obd_last_sync">Последна OBD2 синхронизация: %1$s</string>
+
+    <!-- Instrument panel -->
+    <string name="gauge_unit">средно, %1$s</string>
+    <string name="gauge_last">Последен</string>
+    <string name="gauge_rated">По каталог</string>
+
+    <!-- Automatic reminders -->
+    <string name="remind_next">Напомни ми следващия път</string>
+    <string name="remind_next_hint">Може да го промените по всяко време в Напомняния.</string>
+    <string name="reminder_set">Зададено напомняне: %1$s</string>
+    <string name="date_or_km">%1$s или %2$s</string>
+    <string name="period_week">Седмица</string>
+    <string name="period_month">Месец</string>
+    <string name="period_quarter">3 месеца</string>
+    <string name="period_year">Година</string>
+    <string name="about_sources">Каталог на автомобилите: ADEME и UTAC, Car Labelling, data.gouv.fr и data.ademe.fr, Отворен лиценз (Etalab), опростен за това приложение. Шрифт: Exo 2, SIL Open Font License.</string>
     <plurals name="days">
         <item quantity="one">%1$s ден</item>
         <item quantity="other">%1$s дни</item>

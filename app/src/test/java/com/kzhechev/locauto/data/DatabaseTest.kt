@@ -16,6 +16,7 @@ import com.kzhechev.locauto.data.db.EntryFull
 import com.kzhechev.locauto.data.db.ExpenseDetailsEntity
 import com.kzhechev.locauto.data.db.FuelDetailsEntity
 import com.kzhechev.locauto.data.db.LocAutoDatabase
+import com.kzhechev.locauto.data.db.ObdReadingEntity
 import com.kzhechev.locauto.data.db.ServiceItemEntity
 import com.kzhechev.locauto.data.repo.isSnoozed
 import com.kzhechev.locauto.reminders.ReminderWorker
@@ -166,10 +167,15 @@ class DatabaseTest {
                     "INSERT INTO vehicle (id, name, make, model, initialOdometer, energyTypes, archived, createdAt) " +
                         "VALUES (1, 'Car', '', '', 10, 'PETROL,LPG', 0, 0)",
                 )
+                it.execSQL("INSERT INTO entry (id, vehicleId, type, date, odometer, createdAt, updatedAt) VALUES (1, 1, 'ODOMETER', 1, 20, 0, 0)")
             }
             val db = Room.databaseBuilder(data.context, LocAutoDatabase::class.java, name)
                 .addMigrations(*LocAutoDatabase.MIGRATIONS).build()
             assertEquals(setOf(EnergyType.PETROL, EnergyType.LPG), db.vehicleDao().get(1)!!.energyTypes)
+            assertNull(db.vehicleDao().get(1)!!.engine)
+            assertEquals(20, db.backupDao().entries().single().odometer)
+            db.obdDao().insert(ObdReadingEntity(vehicleId = 1, takenAt = data.now, faultCodes = "P0420"))
+            assertEquals("P0420", db.backupDao().obdReadings().single().faultCodes)
             db.close()
         }
     }

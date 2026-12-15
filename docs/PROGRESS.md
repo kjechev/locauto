@@ -11,7 +11,9 @@ Read `PLAN.md` first. Update this file at the end of every session.
 | 5. Backup | done | no |
 | 6. Polish | done, see "Open" | no |
 
-All phases were built in one go, so the first release can be `v1.0.0`.
+All phases were built in one go and released as `v1.0.0` (database schema 1).
+
+**After 1.0 (schema 2, not released yet):** car catalog, OBD2 sync, automatic reminders, new look.
 
 ## Open
 
@@ -19,6 +21,21 @@ All phases were built in one go, so the first release can be `v1.0.0`.
 - Tried on an emulator (all entry types except repair and expense, reminders with a notification, charts,
   backup and restore, both languages, dark theme). Not yet tried: a real phone, the real Google Drive app,
   photos, the GitHub workflows.
+
+- OBD2 was tried only with a simulated adapter (debug builds list "OBDII (demo)"). It still needs a real
+  adapter in a real car.
+- The catalog has no models sold only in 2016–2024, see `tools/car-catalog/README.md`.
+
+## Added after 1.0
+
+- **Catalog.** `assets/cars.tsv`, read by `CarCatalog`. It only fills in the form, nothing links to it.
+- **OBD2.** `core/obd` speaks ELM327 and is free of Android; `data/obd/ObdAdapters` connects to an already
+  paired classic Bluetooth adapter. Wi-Fi adapters would need the INTERNET permission (hard rule 1). The app
+  only reads, it never clears codes. Most cars do not share their odometer, so it is estimated from the growth
+  of "distance since codes cleared" and the user confirms it.
+- **Automatic reminders.** `AutoReminders` plans them for new entries; an existing reminder keeps its own
+  interval and one that was switched off stays off. The usual intervals are listed there.
+- **Look.** `ui/common/Cockpit.kt` holds the gauge, the counter and the dark panel. Titles and numbers use Exo 2.
 
 ## Decisions that differ from or add to PLAN.md
 

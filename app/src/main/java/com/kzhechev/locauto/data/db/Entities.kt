@@ -36,6 +36,11 @@ data class VehicleEntity(
     val batteryCapacityMilli: Long? = null,
     val archived: Boolean = false,
     val createdAt: Instant,
+    /** For example "1.7 CDTI". */
+    val engine: String? = null,
+    val powerKw: Int? = null,
+    /** The manufacturer's combined consumption per 100 km, in thousandths of a litre. */
+    val ratedConsumptionMilli: Long? = null,
 )
 
 @Entity(
@@ -181,6 +186,33 @@ data class ReminderEntity(
     val snoozedUntilOdometer: Int? = null,
     /** Repeats on the same calendar day (tire season) instead of counting from the day it was done. */
     val fixedDate: Boolean = false,
+)
+
+/** What the car's computer said during one sync. Everything is optional: cars differ in what they share. */
+@Entity(
+    tableName = "obd_reading",
+    foreignKeys = [
+        ForeignKey(VehicleEntity::class, ["id"], ["vehicleId"], onDelete = ForeignKey.CASCADE),
+    ],
+    indices = [Index("vehicleId")],
+)
+data class ObdReadingEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val vehicleId: Long,
+    val takenAt: Instant,
+    /** The odometer the user confirmed, the base for estimating the next one. */
+    val odometer: Int? = null,
+    val kmSinceCleared: Int? = null,
+    val kmWithWarningLight: Int? = null,
+    val warningLight: Boolean? = null,
+    /** Space separated, for example "P0420 P0133". Empty when the car reported none. */
+    val faultCodes: String? = null,
+    val pendingCodes: String? = null,
+    val voltageMilli: Int? = null,
+    val coolantC: Int? = null,
+    val oilC: Int? = null,
+    val ambientC: Int? = null,
+    val fuelPercent: Int? = null,
 )
 
 /** An entry together with everything that belongs to it. */

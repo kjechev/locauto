@@ -11,6 +11,7 @@ import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
@@ -46,6 +47,7 @@ fun CarScreen(
     onBack: () -> Unit,
     onEditCar: (Long) -> Unit,
     onTireSets: (Long) -> Unit,
+    onObd: (Long) -> Unit,
     onAddEntry: (Long, EntryType?, ServiceItemKind?, ExpenseCategory?) -> Unit,
     onEditEntry: (Long, Long) -> Unit,
     onAddReminder: (Long, String) -> Unit,
@@ -53,6 +55,7 @@ fun CarScreen(
     viewModel: CarViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val lastObd by viewModel.lastObd.collectAsStateWithLifecycle()
     val id = viewModel.route.vehicleId
     var tab by rememberSaveable { mutableIntStateOf(viewModel.route.tab) }
     var pickTemplate by rememberSaveable { mutableStateOf(false) }
@@ -95,11 +98,13 @@ fun CarScreen(
                     onClick = { onAddEntry(id, null, null, null) },
                     icon = { Icon(Icons.Filled.Add, stringResource(R.string.add_entry)) }, // The button hides its text from TalkBack.
                     text = { Text(stringResource(R.string.add_entry)) },
+                    containerColor = MaterialTheme.colorScheme.primary,
                 )
                 CarTab.REMINDERS -> ExtendedFloatingActionButton(
                     onClick = { pickTemplate = true },
                     icon = { Icon(Icons.Filled.Add, stringResource(R.string.add_reminder)) }, // The button hides its text from TalkBack.
                     text = { Text(stringResource(R.string.add_reminder)) },
+                    containerColor = MaterialTheme.colorScheme.primary,
                 )
                 CarTab.STATS -> Unit
             }
@@ -110,8 +115,9 @@ fun CarScreen(
         rememberSaveableStateHolder().SaveableStateProvider(tab) {
             when (CarTab.entries[tab]) {
                 CarTab.DASHBOARD -> DashboardTab(
-                    car,
+                    car, car.vehicle.photoPath?.let(viewModel.photos::file), lastObd,
                     onAddEntry = { onAddEntry(id, it, null, null) },
+                    onObd = { onObd(id) },
                     onTireSets = { onTireSets(id) },
                     onReminders = { tab = CarTab.REMINDERS.ordinal },
                     modifier,

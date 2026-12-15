@@ -136,7 +136,6 @@
     <string name="consumption">Consumption</string>
     <string name="consumption_empty">Shown after two full fills.</string>
     <string name="average_of">%1$s, average</string>
-    <string name="last_of">%1$s, last</string>
     <string name="cost_per_100_of">%1$s, cost per 100 km</string>
     <string name="cost_per_100_combined">Combined cost per 100 km</string>
     <string name="costs">Costs</string>
@@ -336,6 +335,84 @@
     <string name="no_file_picker">No app for choosing files was found.</string>
     <string name="channel_reminders">Reminders</string>
     <string name="channel_backup">Backup problems</string>
+
+    <!-- Catalog -->
+    <string name="catalog_open">Find my car in the catalog</string>
+    <string name="catalog_make">Choose a make</string>
+    <string name="catalog_search_make">Search, for example Opel</string>
+    <string name="catalog_search_model">Search, for example Astra</string>
+    <string name="catalog_search_engine">Search, for example 1.7 diesel</string>
+    <string name="catalog_note">Official figures for cars sold in France in 2001–2015 and today. Not here? Go back and type the details yourself.</string>
+    <string name="horsepower">%1$d hp</string>
+    <string name="unit_hp">hp</string>
+    <string name="gearbox_manual">manual</string>
+    <string name="gearbox_automatic">automatic</string>
+    <string name="engine">Engine</string>
+    <string name="power">Power</string>
+    <string name="rated_consumption">Factory consumption</string>
+
+    <!-- OBD2 -->
+    <string name="obd_short">OBD2</string>
+    <string name="odometer_short">Odometer</string>
+    <string name="obd_title">OBD2 sync</string>
+    <string name="obd_permission_title">Access to Bluetooth</string>
+    <string name="obd_permission_text">LocAuto needs it only to talk to your OBD2 adapter, and only when you tap sync. Android calls this “nearby devices”.</string>
+    <string name="obd_bluetooth_off">Bluetooth is off</string>
+    <string name="obd_turn_on">Turn on</string>
+    <string name="obd_ready">Plug the adapter in and turn the ignition on.</string>
+    <string name="obd_connecting">Connecting to the adapter…</string>
+    <string name="obd_starting">Looking for the car’s computer…</string>
+    <string name="obd_reading">Reading data…</string>
+    <string name="obd_faults">Checking for fault codes…</string>
+    <string name="obd_sync">Sync</string>
+    <string name="obd_adapter">Adapter</string>
+    <string name="obd_no_devices">No paired devices yet.</string>
+    <string name="obd_pair">Open Bluetooth settings</string>
+    <string name="obd_pair_hint">Pair the adapter there first. The PIN is usually 1234 or 0000. Wi-Fi and Bluetooth LE adapters are not supported.</string>
+    <string name="obd_car_silent">The car does not answer</string>
+    <string name="obd_car_silent_hint">The adapter works, but the car is silent. Turn the ignition on and try again.</string>
+    <string name="obd_no_connection">No connection</string>
+    <string name="obd_no_connection_hint">Check that the adapter is plugged in and no other app is using it, then try again.</string>
+    <string name="obd_odometer_car">Read from the car.</string>
+    <string name="obd_odometer_estimate">Calculated from the distance since the last sync. Compare it with the dashboard.</string>
+    <string name="obd_odometer_first">This car does not share its odometer. Enter it once from the dashboard, and the next sync will calculate it.</string>
+    <string name="obd_odometer_none">This car does not share its odometer. Enter it from the dashboard.</string>
+    <string name="obd_odometer_lower">Lower than the last recorded one</string>
+    <string name="obd_values">Car data</string>
+    <string name="obd_fault_codes">Fault codes</string>
+    <string name="obd_light_on">The engine warning light is on.</string>
+    <string name="obd_codes_stored">There are stored fault codes.</string>
+    <string name="obd_codes_unknown">The car did not say whether it has fault codes.</string>
+    <string name="obd_codes_none">No fault codes.</string>
+    <string name="obd_pending">Not confirmed yet: %1$s</string>
+    <string name="obd_codes_hint">Search for the code together with your car model, or show it to a mechanic.</string>
+    <string name="obd_voltage">Battery voltage</string>
+    <string name="volts">%1$s V</string>
+    <string name="degrees">%1$d °C</string>
+    <string name="obd_fuel_level">Fuel level</string>
+    <string name="obd_coolant">Coolant</string>
+    <string name="obd_oil">Engine oil</string>
+    <string name="obd_ambient">Outside temperature</string>
+    <string name="obd_since_cleared">Driven since codes were cleared</string>
+    <string name="obd_with_light">Driven with the warning light on</string>
+    <string name="obd_no_values">The car shared no other data.</string>
+    <string name="obd_last_sync">Last OBD2 sync: %1$s</string>
+
+    <!-- Instrument panel -->
+    <string name="gauge_unit">average, %1$s</string>
+    <string name="gauge_last">Last</string>
+    <string name="gauge_rated">Factory</string>
+
+    <!-- Automatic reminders -->
+    <string name="remind_next">Remind me next time</string>
+    <string name="remind_next_hint">You can change it any time in Reminders.</string>
+    <string name="reminder_set">Reminder set: %1$s</string>
+    <string name="date_or_km">%1$s or %2$s</string>
+    <string name="period_week">Week</string>
+    <string name="period_month">Month</string>
+    <string name="period_quarter">3 months</string>
+    <string name="period_year">Year</string>
+    <string name="about_sources">Car catalog: ADEME and UTAC, Car Labelling, data.gouv.fr and data.ademe.fr, Open Licence (Etalab), simplified for this app. Typeface: Exo 2, SIL Open Font License.</string>
     <plurals name="days">
         <item quantity="one">%1$s day</item>
         <item quantity="other">%1$s days</item>

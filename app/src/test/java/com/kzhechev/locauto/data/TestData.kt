@@ -17,6 +17,7 @@ import com.kzhechev.locauto.data.db.EntryFull
 import com.kzhechev.locauto.data.db.ExpenseDetailsEntity
 import com.kzhechev.locauto.data.db.FuelDetailsEntity
 import com.kzhechev.locauto.data.db.LocAutoDatabase
+import com.kzhechev.locauto.data.db.ObdReadingEntity
 import com.kzhechev.locauto.data.db.ReminderEntity
 import com.kzhechev.locauto.data.db.RepairDetailsEntity
 import com.kzhechev.locauto.data.db.ServiceDetailsEntity
@@ -42,7 +43,7 @@ class TestData {
         override fun scheduleDaily() = Unit
     }
     val repository =
-        LogRepository(db.vehicleDao(), db.entryDao(), db.tireSetDao(), db.reminderDao(), photos, scheduler)
+        LogRepository(db.vehicleDao(), db.entryDao(), db.tireSetDao(), db.reminderDao(), db.obdDao(), photos, scheduler)
     val settings = SettingsRepository(
         PreferenceDataStoreFactory.create { File(context.cacheDir, "test-${System.nanoTime()}.preferences_pb") },
     )
@@ -63,7 +64,8 @@ class TestData {
                 name = "Голфът", make = "VW", model = "Golf", year = 2015, plate = "СВ1234АВ", vin = "WVW123",
                 photoPath = photo("car.jpg"), initialOdometer = 100_000,
                 energyTypes = setOf(EnergyType.PETROL, EnergyType.LPG), tankCapacityMilli = 50_000,
-                lpgTankCapacityMilli = 42_500, createdAt = now,
+                lpgTankCapacityMilli = 42_500, createdAt = now, engine = "1.4 TSI", powerKw = 92,
+                ratedConsumptionMilli = 5_200,
             ),
         )
         repository.saveVehicle(
@@ -119,13 +121,16 @@ class TestData {
                 dueDate = LocalDate.of(2026, 5, 1), enabled = false, fixedDate = true,
             ),
         )
+        db.obdDao().insert(
+            ObdReadingEntity(0, car, now, 101_500, 1_200, 3, true, "P0420", "P0133", 12_600, 88, 91, -4, 47),
+        )
         return car
     }
 
     suspend fun dump(): List<Any?> = with(db.backupDao()) {
         listOf(
             vehicles(), entries(), fuel(), services(), serviceItems(), repairs(), tireSets(), tires(), expenses(),
-            attachments(), reminders(), photos.directory.listFiles()!!.associate { it.name to it.readText() },
+            attachments(), reminders(), obdReadings(), photos.directory.listFiles()!!.associate { it.name to it.readText() },
         )
     }
 

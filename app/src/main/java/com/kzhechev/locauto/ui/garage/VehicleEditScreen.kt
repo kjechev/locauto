@@ -6,12 +6,14 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -43,6 +45,10 @@ import com.kzhechev.locauto.R
 import com.kzhechev.locauto.core.format.DecimalParser
 import com.kzhechev.locauto.core.format.NumberFormatter
 import com.kzhechev.locauto.core.model.EnergyType
+import com.kzhechev.locauto.data.catalog.CarCatalog
+import com.kzhechev.locauto.data.catalog.CarVariant
+import com.kzhechev.locauto.data.catalog.horsepower
+import com.kzhechev.locauto.data.catalog.kilowatts
 import com.kzhechev.locauto.data.db.VehicleEntity
 import com.kzhechev.locauto.data.repo.LogRepository
 import com.kzhechev.locauto.data.repo.PhotoStore
@@ -55,6 +61,7 @@ import com.kzhechev.locauto.ui.common.NumberInput
 import com.kzhechev.locauto.ui.common.PhotoButtons
 import com.kzhechev.locauto.ui.common.TextInput
 import com.kzhechev.locauto.ui.common.label
+import com.kzhechev.locauto.ui.common.per100
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -80,6 +87,9 @@ data class VehicleForm(
     val tank: String = "",
     val lpgTank: String = "",
     val battery: String = "",
+    val engine: String = "",
+    val power: String = "",
+    val rated: String = "",
 )
 
 enum class VehicleField { NAME, YEAR, ODOMETER, ENERGY }
@@ -89,6 +99,7 @@ class VehicleEditViewModel @Inject constructor(
     saved: SavedStateHandle,
     private val repository: LogRepository,
     val photos: PhotoStore,
+    private val catalog: CarCatalog,
 ) : ViewModel() {
     private val id = saved.toRoute<VehicleEditRoute>().vehicleId
     val isNew = id == 0L
@@ -118,6 +129,27 @@ class VehicleEditViewModel @Inject constructor(
     fun update(change: (VehicleForm) -> VehicleForm) {
         store.update(change)
         errors.value = emptyMap()
+    }
+
+    /** Null until the catalog is opened. */
+    val cars = MutableStateFlow<List<CarVariant>?>(null)
+
+    fun loadCatalog() {
+        if (cars.value == null) viewModelScope.launch { cars.value = catalog.load() }
+    }
+
+    fun pick(car: CarVariant) = update {
+        it.copy(
+            name = it.name.ifBlank { "${car.make} ${car.model}" },
+            make = car.make,
+            model = car.model,
+            year = it.year.ifEmpty { if (car.firstYear == car.lastYear) car.firstYear.toString() else "" },
+            // A gas system fitted later is not in the catalog.
+            energyTypes = car.energyTypes + (it.energyTypes intersect setOf(EnergyType.LPG, EnergyType.CNG)),
+            engine = car.engine,
+            power = car.powerKw?.let(::horsepower)?.toString().orEmpty(),
+            rated = car.ratedConsumptionMilli?.let { rated -> NumberFormatter.milliToInput(rated) }.orEmpty(),
+        )
     }
 
     fun setPhoto(uri: Uri) {
@@ -183,6 +215,9 @@ class VehicleEditViewModel @Inject constructor(
                     batteryCapacityMilli = DecimalParser.parseMilli(f.battery),
                     archived = base?.archived ?: false,
                     createdAt = base?.createdAt ?: Instant.now(),
+                    engine = f.engine.trim().ifEmpty { null },
+                    powerKw = f.power.toIntOrNull()?.takeIf { it > 0 }?.let(::kilowatts),
+                    ratedConsumptionMilli = DecimalParser.parseMilli(f.rated)?.takeIf { it > 0 },
                 ),
             )
             eventChannel.send(Event.Done)
@@ -203,6 +238,8 @@ class VehicleEditViewModel @Inject constructor(
         tankCapacityMilli?.let { NumberFormatter.milliToInput(it) }.orEmpty(),
         lpgTankCapacityMilli?.let { NumberFormatter.milliToInput(it) }.orEmpty(),
         batteryCapacityMilli?.let { NumberFormatter.milliToInput(it) }.orEmpty(),
+        engine.orEmpty(), powerKw?.let(::horsepower)?.toString().orEmpty(),
+        ratedConsumptionMilli?.let { NumberFormatter.milliToInput(it) }.orEmpty(),
     )
 }
 
@@ -228,6 +265,21 @@ fun VehicleEditScreen(onDone: () -> Unit, onDeleted: () -> Unit, viewModel: Vehi
     val back = { if (changed) confirmDiscard = true else onDone() }
     BackHandler(enabled = changed) { confirmDiscard = true }
 
+    var picking by rememberSaveable { mutableStateOf(false) }
+    val cars by viewModel.cars.collectAsStateWithLifecycle()
+    if (picking) {
+        LaunchedEffect(Unit) { viewModel.loadCatalog() }
+        CatalogPicker(
+            cars.orEmpty(),
+            onPick = {
+                viewModel.pick(it)
+                picking = false
+            },
+            onClose = { picking = false },
+        )
+        return
+    }
+
     Scaffold(
         topBar = {
             BackTopBar(stringResource(if (viewModel.isNew) R.string.add_car else R.string.edit_car), back) {
@@ -244,6 +296,10 @@ fun VehicleEditScreen(onDone: () -> Unit, onDeleted: () -> Unit, viewModel: Vehi
             Modifier.padding(padding).imePadding().verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            Button({ picking = true }, Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
+                Icon(Icons.Filled.Search, null, Modifier.padding(end = 8.dp))
+                Text(stringResource(R.string.catalog_open), style = MaterialTheme.typography.titleMedium)
+            }
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                 CarPhoto(form.photo?.let(viewModel.photos::file), 96.dp)
                 if (form.photo != null) {
@@ -284,6 +340,16 @@ fun VehicleEditScreen(onDone: () -> Unit, onDeleted: () -> Unit, viewModel: Vehi
             )
             TextInput(form.make, { v -> viewModel.update { it.copy(make = v) } }, stringResource(R.string.make))
             TextInput(form.model, { v -> viewModel.update { it.copy(model = v) } }, stringResource(R.string.model))
+            TextInput(form.engine, { v -> viewModel.update { it.copy(engine = v) } }, stringResource(R.string.engine))
+            NumberInput(
+                form.power, { v -> viewModel.update { it.copy(power = v) } }, stringResource(R.string.power),
+                suffix = stringResource(R.string.unit_hp), maxDigits = 4,
+            )
+            NumberInput(
+                form.rated, { v -> viewModel.update { it.copy(rated = v) } }, stringResource(R.string.rated_consumption),
+                decimal = true,
+                suffix = form.energyTypes.minOrNull()?.let { stringResource(it.per100, "").trim() },
+            )
             NumberInput(
                 form.year, { v -> viewModel.update { it.copy(year = v) } }, stringResource(R.string.year),
                 error = errors[VehicleField.YEAR], maxDigits = 4,

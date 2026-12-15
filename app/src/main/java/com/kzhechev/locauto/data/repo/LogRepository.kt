@@ -4,6 +4,9 @@ import com.kzhechev.locauto.core.calc.OdometerReading
 import com.kzhechev.locauto.core.model.EntryType
 import com.kzhechev.locauto.data.db.EntryDao
 import com.kzhechev.locauto.data.db.EntryFull
+import com.kzhechev.locauto.data.db.EntryEntity
+import com.kzhechev.locauto.data.db.ObdDao
+import com.kzhechev.locauto.data.db.ObdReadingEntity
 import com.kzhechev.locauto.data.db.ReminderDao
 import com.kzhechev.locauto.data.db.ReminderEntity
 import com.kzhechev.locauto.data.db.TireSetDao
@@ -17,6 +20,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import java.time.LocalDate
+import java.time.ZoneId
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -32,6 +36,7 @@ class LogRepository @Inject constructor(
     private val entries: EntryDao,
     private val tireSets: TireSetDao,
     private val reminders: ReminderDao,
+    private val obd: ObdDao,
     private val photos: PhotoStore,
     private val scheduler: ReminderScheduler,
 ) {
@@ -113,6 +118,30 @@ class LogRepository @Inject constructor(
 
     suspend fun deleteReminder(id: Long) {
         reminders.delete(id)
+        scheduler.checkNow()
+    }
+
+    fun observeLastObdReading(vehicleId: Long): Flow<ObdReadingEntity?> = obd.observeLast(vehicleId)
+
+    suspend fun lastObdReadingWithOdometer(vehicleId: Long): ObdReadingEntity? = obd.lastWithOdometer(vehicleId)
+
+    /** Keeps the reading, and logs its odometer when the car has moved on. */
+    suspend fun saveObdReading(reading: ObdReadingEntity, vin: String?) {
+        val snapshot = car(reading.vehicleId) ?: return
+        obd.insert(reading)
+        if (vin != null && snapshot.vehicle.vin.isNullOrBlank()) vehicles.update(snapshot.vehicle.copy(vin = vin))
+        val odometer = reading.odometer
+        if (odometer != null && odometer != snapshot.currentOdometer) {
+            entries.save(
+                EntryFull(
+                    EntryEntity(
+                        vehicleId = reading.vehicleId, type = EntryType.ODOMETER,
+                        date = reading.takenAt.atZone(ZoneId.systemDefault()).toLocalDate(), odometer = odometer,
+                        note = "OBD2", createdAt = reading.takenAt, updatedAt = reading.takenAt,
+                    ),
+                ),
+            )
+        }
         scheduler.checkNow()
     }
 

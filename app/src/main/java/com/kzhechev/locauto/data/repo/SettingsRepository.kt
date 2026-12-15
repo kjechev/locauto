@@ -29,6 +29,8 @@ data class AppSettings(
     val backupFrequency: BackupFrequency = BackupFrequency.DAILY,
     val backupsToKeep: Int = 7,
     val lastBackupAt: Instant? = null,
+    /** Bluetooth address of the OBD2 adapter used last. */
+    val obdAdapter: String? = null,
     /** Null when the last attempt succeeded, else a BackupError name. */
     val lastBackupError: String? = null,
 )
@@ -46,6 +48,7 @@ class SettingsRepository @Inject constructor(private val store: DataStore<Prefer
             backupsToKeep = p[KEEP] ?: 7,
             lastBackupAt = p[LAST_AT]?.let(Instant::ofEpochMilli),
             lastBackupError = p[LAST_ERROR],
+            obdAdapter = p[OBD_ADAPTER],
         )
     }
 
@@ -53,6 +56,18 @@ class SettingsRepository @Inject constructor(private val store: DataStore<Prefer
     suspend fun setDynamicColors(value: Boolean) { store.edit { it[DYNAMIC] = value } }
     suspend fun setBackupFrequency(value: BackupFrequency) { store.edit { it[FREQUENCY] = value.name } }
     suspend fun setBackupsToKeep(value: Int) { store.edit { it[KEEP] = value.coerceIn(1, 100) } }
+
+    /** Says whether the question about notifications may still be asked on its own, and uses that up. */
+    suspend fun claimNotificationQuestion(): Boolean {
+        var first = false
+        store.edit {
+            first = it[ASKED_NOTIFICATIONS] != true
+            it[ASKED_NOTIFICATIONS] = true
+        }
+        return first
+    }
+
+    suspend fun setObdAdapter(address: String) { store.edit { it[OBD_ADAPTER] = address } }
 
     suspend fun setBackupTarget(target: BackupTarget?) {
         store.edit {
@@ -85,6 +100,8 @@ class SettingsRepository @Inject constructor(private val store: DataStore<Prefer
         val TARGET_KIND = stringPreferencesKey("backup_target_kind")
         val FREQUENCY = stringPreferencesKey("backup_frequency")
         val KEEP = intPreferencesKey("backups_to_keep")
+        val ASKED_NOTIFICATIONS = booleanPreferencesKey("asked_notifications")
+        val OBD_ADAPTER = stringPreferencesKey("obd_adapter")
         val LAST_AT = longPreferencesKey("last_backup_at")
         val LAST_ERROR = stringPreferencesKey("last_backup_error")
     }

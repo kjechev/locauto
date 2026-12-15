@@ -21,6 +21,9 @@ import com.kzhechev.locauto.data.db.ServiceDetailsEntity
 import com.kzhechev.locauto.data.db.ServiceItemEntity
 import com.kzhechev.locauto.data.db.TireDetailsEntity
 import com.kzhechev.locauto.data.repo.CarSnapshot
+import com.kzhechev.locauto.ui.reminder.AutoReminders
+import com.kzhechev.locauto.ui.reminder.PlannedReminder
+import com.kzhechev.locauto.ui.reminder.VignettePeriod
 import kotlinx.serialization.Serializable
 import java.time.Instant
 import java.time.LocalDate
@@ -60,8 +63,19 @@ data class EntryForm(
     val tireAction: TireAction = TireAction.SWAP,
     val tireSetId: Long? = null,
     val category: ExpenseCategory = ExpenseCategory.INSURANCE_LIABILITY,
+    /** Set up the reminder for the next time. */
+    val remind: Boolean = true,
+    val vignette: VignettePeriod = VignettePeriod.YEAR,
 ) {
     val date: LocalDate get() = LocalDate.ofEpochDay(dateEpochDay)
+
+    /** The reminders this entry will set, if the user leaves that on. */
+    fun plannedReminders(car: CarSnapshot, today: LocalDate): List<PlannedReminder> = AutoReminders.plan(
+        car,
+        if (type == EntryType.SERVICE) items.map { it.kind }.toSet() else emptySet(),
+        category.takeIf { type == EntryType.EXPENSE },
+        vignette, date, odometer.toIntOrNull() ?: car.currentOdometer, today,
+    )
 
     /** Applies a typed value and fills in the third of quantity / price / total. */
     fun editFuel(field: FuelField, text: String): EntryForm {

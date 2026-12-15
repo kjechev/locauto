@@ -9,6 +9,7 @@ import com.kzhechev.locauto.ui.car.CarScreen
 import com.kzhechev.locauto.ui.entry.EntryEditScreen
 import com.kzhechev.locauto.ui.garage.GarageScreen
 import com.kzhechev.locauto.ui.garage.VehicleEditScreen
+import com.kzhechev.locauto.ui.obd.ObdScreen
 import com.kzhechev.locauto.ui.reminder.ReminderEditScreen
 import com.kzhechev.locauto.ui.settings.SettingsScreen
 import com.kzhechev.locauto.ui.tires.TireSetsScreen
@@ -43,6 +44,7 @@ import kotlinx.serialization.Serializable
     val template: String = "",
 )
 
+@Serializable data class ObdRoute(val vehicleId: Long)
 @Serializable data class TireSetsRoute(val vehicleId: Long)
 @Serializable object SettingsRoute
 
@@ -76,6 +78,7 @@ fun AppNavHost(nav: NavHostController) {
                 onBack = back,
                 onEditCar = { nav.navigate(VehicleEditRoute(it)) },
                 onTireSets = { nav.navigate(TireSetsRoute(it)) },
+                onObd = { nav.navigate(ObdRoute(it)) },
                 onAddEntry = { car, type: EntryType?, item, category ->
                     nav.navigate(
                         EntryEditRoute(
@@ -91,6 +94,7 @@ fun AppNavHost(nav: NavHostController) {
         }
         composable<EntryEditRoute> { EntryEditScreen(onDone = back, onTireSets = { nav.navigate(TireSetsRoute(it)) }) }
         composable<ReminderEditRoute> { ReminderEditScreen(onDone = back) }
+        composable<ObdRoute> { ObdScreen(onDone = back) }
         composable<TireSetsRoute> { TireSetsScreen(onBack = back) }
         composable<SettingsRoute> { SettingsScreen(onBack = back) }
     }

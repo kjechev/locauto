@@ -37,6 +37,7 @@ abstract class AppModule {
         @Provides fun entryDao(db: LocAutoDatabase) = db.entryDao()
         @Provides fun tireSetDao(db: LocAutoDatabase) = db.tireSetDao()
         @Provides fun reminderDao(db: LocAutoDatabase) = db.reminderDao()
+        @Provides fun obdDao(db: LocAutoDatabase) = db.obdDao()
 
         @Provides
         @Singleton

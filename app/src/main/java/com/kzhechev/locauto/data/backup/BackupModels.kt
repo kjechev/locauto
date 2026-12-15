@@ -10,6 +10,7 @@ import com.kzhechev.locauto.data.db.AttachmentEntity
 import com.kzhechev.locauto.data.db.EntryEntity
 import com.kzhechev.locauto.data.db.ExpenseDetailsEntity
 import com.kzhechev.locauto.data.db.FuelDetailsEntity
+import com.kzhechev.locauto.data.db.ObdReadingEntity
 import com.kzhechev.locauto.data.db.ReminderEntity
 import com.kzhechev.locauto.data.db.RepairDetailsEntity
 import com.kzhechev.locauto.data.db.ServiceDetailsEntity
@@ -53,6 +54,7 @@ data class BackupData(
     val expenses: List<ExpenseDto> = emptyList(),
     val attachments: List<AttachmentDto> = emptyList(),
     val reminders: List<ReminderDto> = emptyList(),
+    val obdReadings: List<ObdReadingDto> = emptyList(),
 ) {
     val photoNames: Set<String>
         get() = (attachments.map { it.filePath } + vehicles.mapNotNull { it.photoPath }).toSet()
@@ -64,17 +66,20 @@ data class VehicleDto(
     val plate: String? = null, val vin: String? = null, val photoPath: String? = null,
     val initialOdometer: Int, val energyTypes: List<EnergyType>, val tankCapacityMilli: Long? = null,
     val lpgTankCapacityMilli: Long? = null, val batteryCapacityMilli: Long? = null,
-    val archived: Boolean = false, val createdAt: Long,
+    val archived: Boolean = false, val createdAt: Long, val engine: String? = null, val powerKw: Int? = null,
+    val ratedConsumptionMilli: Long? = null,
 ) {
     fun toEntity() = VehicleEntity(
         id, name, make, model, year, plate, vin, photoPath, initialOdometer, energyTypes.toSet(),
         tankCapacityMilli, lpgTankCapacityMilli, batteryCapacityMilli, archived, Instant.ofEpochMilli(createdAt),
+        engine, powerKw, ratedConsumptionMilli,
     )
 }
 
 fun VehicleEntity.toDto() = VehicleDto(
     id, name, make, model, year, plate, vin, photoPath, initialOdometer, energyTypes.sorted(),
     tankCapacityMilli, lpgTankCapacityMilli, batteryCapacityMilli, archived, createdAt.toEpochMilli(),
+    engine, powerKw, ratedConsumptionMilli,
 )
 
 @Serializable
@@ -183,4 +188,22 @@ fun ReminderEntity.toDto() = ReminderDto(
     id, vehicleId, title, linkedServiceItem, linkedExpenseCategory, intervalKm, intervalMonths,
     dueDate?.toEpochDay(), dueOdometer, lastDoneDate?.toEpochDay(), lastDoneOdometer, notifyDaysBefore,
     notifyKmBefore, enabled, snoozedUntil?.toEpochDay(), snoozedUntilOdometer, fixedDate,
+)
+
+@Serializable
+data class ObdReadingDto(
+    val id: Long, val vehicleId: Long, val takenAt: Long, val odometer: Int? = null,
+    val kmSinceCleared: Int? = null, val kmWithWarningLight: Int? = null, val warningLight: Boolean? = null,
+    val faultCodes: String? = null, val pendingCodes: String? = null, val voltageMilli: Int? = null,
+    val coolantC: Int? = null, val oilC: Int? = null, val ambientC: Int? = null, val fuelPercent: Int? = null,
+) {
+    fun toEntity() = ObdReadingEntity(
+        id, vehicleId, Instant.ofEpochMilli(takenAt), odometer, kmSinceCleared, kmWithWarningLight, warningLight,
+        faultCodes, pendingCodes, voltageMilli, coolantC, oilC, ambientC, fuelPercent,
+    )
+}
+
+fun ObdReadingEntity.toDto() = ObdReadingDto(
+    id, vehicleId, takenAt.toEpochMilli(), odometer, kmSinceCleared, kmWithWarningLight, warningLight,
+    faultCodes, pendingCodes, voltageMilli, coolantC, oilC, ambientC, fuelPercent,
 )

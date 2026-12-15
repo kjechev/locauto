@@ -45,13 +45,14 @@ import com.kzhechev.locauto.core.model.ExpenseCategory
 import com.kzhechev.locauto.data.db.EntryFull
 import com.kzhechev.locauto.data.repo.CarSnapshot
 import com.kzhechev.locauto.ui.common.EmptyState
-import com.kzhechev.locauto.ui.common.RangePreset
 import com.kzhechev.locauto.ui.common.RangePicker
+import com.kzhechev.locauto.ui.common.RangePreset
 import com.kzhechev.locauto.ui.common.entryTitle
 import com.kzhechev.locauto.ui.common.icon
 import com.kzhechev.locauto.ui.common.kmText
 import com.kzhechev.locauto.ui.common.label
 import com.kzhechev.locauto.ui.common.rememberRange
+import com.kzhechev.locauto.ui.theme.LocalChartColors
 
 /** Everything searchable the user typed into an entry. */
 private fun EntryFull.matches(query: String, title: String): Boolean =
@@ -146,7 +147,7 @@ private fun EntryRow(full: EntryFull, title: String, onOpen: (Long) -> Unit) {
                 entry.note?.let { Text(it, maxLines = 2, overflow = TextOverflow.Ellipsis) }
             }
         },
-        leadingContent = { Icon(full.icon, stringResource(entry.type.label)) },
+        leadingContent = { EntryIcon(full.icon, LocalChartColors.current.of(entry.type), 44.dp, stringResource(entry.type.label)) },
         trailingContent = {
             Column(horizontalAlignment = androidx.compose.ui.Alignment.End) {
                 entry.totalCost?.let {

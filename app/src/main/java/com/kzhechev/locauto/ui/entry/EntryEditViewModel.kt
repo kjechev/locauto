@@ -1,6 +1,8 @@
 package com.kzhechev.locauto.ui.entry
 
+import android.content.res.Resources
 import android.net.Uri
+import android.os.Build
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -16,6 +18,8 @@ import com.kzhechev.locauto.data.db.EntryFull
 import com.kzhechev.locauto.data.db.ReminderEntity
 import com.kzhechev.locauto.data.repo.LogRepository
 import com.kzhechev.locauto.data.repo.PhotoStore
+import com.kzhechev.locauto.data.repo.SettingsRepository
+import com.kzhechev.locauto.reminders.Notifier
 import com.kzhechev.locauto.ui.EntryEditRoute
 import com.kzhechev.locauto.ui.common.FormStore
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -35,6 +39,8 @@ class EntryEditViewModel @Inject constructor(
     saved: SavedStateHandle,
     private val repository: LogRepository,
     val photos: PhotoStore,
+    private val notifier: Notifier,
+    private val settings: SettingsRepository,
 ) : ViewModel() {
     private val route = saved.toRoute<EntryEditRoute>()
     val vehicleId = route.vehicleId
@@ -57,6 +63,8 @@ class EntryEditViewModel @Inject constructor(
 
     sealed interface Event {
         data object Done : Event
+        /** Reminders were set; [titles] name them. */
+        data class Reminded(val titles: String) : Event
         data class Message(val text: Int) : Event
     }
 
@@ -130,7 +138,16 @@ class EntryEditViewModel @Inject constructor(
         eventChannel.trySend(Event.Done)
     }
 
-    fun save(ignoreOdometer: Boolean = false) {
+    /** True once, when the first automatic reminder could not be shown as a notification. */
+    suspend fun shouldAskNotifications(): Boolean {
+        val car = car.value ?: return false
+        return isNew && form.value.remind && Build.VERSION.SDK_INT >= 33 && !notifier.canNotify() &&
+            form.value.validate().isEmpty() && form.value.plannedReminders(car, LocalDate.now()).isNotEmpty() &&
+            settings.claimNotificationQuestion()
+    }
+
+    /** [resources] name new reminders in the language of the screen. */
+    fun save(resources: Resources, ignoreOdometer: Boolean = false) {
         odometerWarning.value = null
         val current = form.value
         errors.value = current.validate()
@@ -158,7 +175,15 @@ class EntryEditViewModel @Inject constructor(
             val tireSetId = current.tireSetId?.takeIf { id -> snapshot.tireSets.any { it.id == id } }
             val entry = current.copy(tireSetId = tireSetId)
                 .toEntry(route.entryId, vehicleId, original, Instant.now())
+            val planned = if (isNew && current.remind) current.plannedReminders(snapshot, LocalDate.now()) else emptyList()
             repository.saveEntry(entry)
+            if (planned.isNotEmpty()) {
+                val named = planned.map { plan ->
+                    plan.reminder.takeIf { it.id != 0L } ?: plan.reminder.copy(title = resources.getString(plan.title))
+                }
+                named.forEach { repository.saveReminder(it) }
+                eventChannel.send(Event.Reminded(named.joinToString { it.title }))
+            }
             completed.value = repository.remindersCompletedBy(entry)
             if (completed.value.isEmpty()) eventChannel.send(Event.Done)
         }

@@ -1,11 +1,17 @@
 package com.kzhechev.locauto.ui.entry
 
+import android.Manifest
+import android.os.Build
+import android.widget.Toast
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -29,10 +35,12 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -43,6 +51,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kzhechev.locauto.R
 import com.kzhechev.locauto.core.calc.FuelField
 import com.kzhechev.locauto.core.calc.OdometerWarning
+import com.kzhechev.locauto.core.calc.ReminderState
 import com.kzhechev.locauto.core.format.MoneyFormatter
 import com.kzhechev.locauto.core.model.EntryType
 import com.kzhechev.locauto.core.model.ExpenseCategory
@@ -58,12 +67,16 @@ import com.kzhechev.locauto.ui.common.DropdownInput
 import com.kzhechev.locauto.ui.common.NumberInput
 import com.kzhechev.locauto.ui.common.PhotoButtons
 import com.kzhechev.locauto.ui.common.PhotoThumbnail
+import com.kzhechev.locauto.ui.common.ReminderBadge
 import com.kzhechev.locauto.ui.common.SectionCard
 import com.kzhechev.locauto.ui.common.SwitchRow
 import com.kzhechev.locauto.ui.common.TextInput
 import com.kzhechev.locauto.ui.common.kmText
 import com.kzhechev.locauto.ui.common.label
+import com.kzhechev.locauto.ui.common.reminderDueText
 import com.kzhechev.locauto.ui.common.unit
+import com.kzhechev.locauto.ui.reminder.VignettePeriod
+import kotlinx.coroutines.launch
 import java.time.LocalDate
 
 @Composable
@@ -84,10 +97,20 @@ fun EntryEditScreen(
     var confirmDiscard by rememberSaveable { mutableStateOf(false) }
     val snackbar = remember { SnackbarHostState() }
     val resources = LocalResources.current
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var explainNotifications by rememberSaveable { mutableStateOf(false) }
+    // Saved either way: the reminder also shows inside the app.
+    val permission =
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { viewModel.save(resources) }
     LaunchedEffect(Unit) {
         viewModel.events.collect {
             when (it) {
                 EntryEditViewModel.Event.Done -> onDone()
+                // The screen closes right after, so the message has to outlive it.
+                is EntryEditViewModel.Event.Reminded -> Toast.makeText(
+                    context, resources.getString(R.string.reminder_set, it.titles), Toast.LENGTH_LONG,
+                ).show()
                 is EntryEditViewModel.Event.Message -> snackbar.showSnackbar(resources.getString(it.text))
             }
         }
@@ -160,6 +183,7 @@ fun EntryEditScreen(
                     decimal = true, suffix = MoneyFormatter.SYMBOL, error = errors[EntryField.TOTAL],
                 )
             }
+            if (viewModel.isNew) ReminderCard(form, snapshot, viewModel)
             TextInput(
                 form.note, { v -> viewModel.update { it.copy(note = v) } }, stringResource(R.string.note),
                 singleLine = false,
@@ -181,7 +205,14 @@ fun EntryEditScreen(
             if (errors.isNotEmpty()) {
                 Text(stringResource(R.string.fix_errors), color = MaterialTheme.colorScheme.error)
             }
-            Button({ viewModel.save() }, Modifier.fillMaxWidth(), enabled = !saving) {
+            Button(
+                {
+                    scope.launch {
+                        if (viewModel.shouldAskNotifications()) explainNotifications = true else viewModel.save(resources)
+                    }
+                },
+                Modifier.fillMaxWidth().heightIn(min = 52.dp), enabled = !saving,
+            ) {
                 Text(stringResource(R.string.save))
             }
         }
@@ -197,9 +228,24 @@ fun EntryEditScreen(
                     stringResource(R.string.odometer_higher, kmText(resources, it.odometer))
             },
             stringResource(R.string.save_anyway),
-            onConfirm = { viewModel.save(ignoreOdometer = true) },
+            onConfirm = { viewModel.save(resources, ignoreOdometer = true) },
             onDismiss = { viewModel.odometerWarning.value = null },
             dismiss = stringResource(R.string.correct_it),
+        )
+    }
+    if (explainNotifications) {
+        ConfirmDialog(
+            stringResource(R.string.notifications_title), stringResource(R.string.notifications_text),
+            stringResource(R.string.allow),
+            onConfirm = {
+                explainNotifications = false
+                if (Build.VERSION.SDK_INT >= 33) permission.launch(Manifest.permission.POST_NOTIFICATIONS)
+            },
+            onDismiss = {
+                explainNotifications = false
+                viewModel.save(resources)
+            },
+            dismiss = stringResource(R.string.not_now),
         )
     }
     if (completed.isNotEmpty()) CompletedDialog(completed, viewModel::answerCompleted)
@@ -225,6 +271,32 @@ fun EntryEditScreen(
             onDismiss = { confirmDiscard = false },
             dismiss = stringResource(R.string.keep_editing),
         )
+    }
+}
+
+/** Says which reminder will follow from this entry, before it is saved. */
+@Composable
+private fun ReminderCard(form: EntryForm, car: CarSnapshot, viewModel: EntryEditViewModel) {
+    val res = LocalResources.current
+    val planned = form.plannedReminders(car, LocalDate.now())
+    if (planned.isEmpty()) return
+    SectionCard(null) {
+        SwitchRow(
+            stringResource(R.string.remind_next), form.remind, { v -> viewModel.update { it.copy(remind = v) } },
+            stringResource(R.string.remind_next_hint),
+        )
+        if (form.remind) {
+            if (form.type == EntryType.EXPENSE && form.category == ExpenseCategory.VIGNETTE) {
+                ChipChoice(
+                    VignettePeriod.entries, { it == form.vignette }, { stringResource(it.label) },
+                    { v -> viewModel.update { it.copy(vignette = v) } },
+                )
+            }
+            planned.forEach { plan ->
+                val title = plan.reminder.title.ifEmpty { stringResource(plan.title) }
+                ReminderBadge(ReminderState.DUE_SOON, "$title: ${reminderDueText(res, plan.reminder)}")
+            }
+        }
     }
 }
 

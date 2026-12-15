@@ -4,6 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
+import com.kzhechev.locauto.data.db.ObdReadingEntity
 import com.kzhechev.locauto.data.db.ReminderEntity
 import com.kzhechev.locauto.data.repo.CarSnapshot
 import com.kzhechev.locauto.data.repo.LogRepository
@@ -37,6 +38,9 @@ class CarViewModel @Inject constructor(
     val state: StateFlow<CarState> = repository.observeCar(route.vehicleId)
         .map { if (it == null) CarState.Gone else CarState.Loaded(it) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), CarState.Loading)
+
+    val lastObd: StateFlow<ObdReadingEntity?> = repository.observeLastObdReading(route.vehicleId)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     /** The action a notification asked for; handled once. */
     val pendingAction = MutableStateFlow(route.action.takeIf { route.reminderId != 0L && it.isNotEmpty() && saved.get<Boolean>(HANDLED) != true })

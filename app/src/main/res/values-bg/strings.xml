@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- General -->
+    <string name="ok">ОК</string>
+    <string name="cancel">Отказ</string>
+    <string name="save">Запази</string>
+    <string name="delete">Изтрий</string>
+    <string name="back">Назад</string>
+    <string name="clear">Изчисти</string>
+    <string name="close">Затвори</string>
+    <string name="all">Всички</string>
+    <string name="other">Друго</string>
+    <string name="name">Име</string>
+    <string name="title">Заглавие</string>
+    <string name="date">Дата</string>
+    <string name="search">Търсене</string>
+    <string name="nothing_selected">Не е избрано</string>
+    <string name="not_now">Не сега</string>
+    <string name="no_thanks">Не</string>
+    <string name="allow">Продължи</string>
+    <string name="fix_errors">Поправете полетата, отбелязани в червено.</string>
+    <string name="discard_title">Отказ от промените?</string>
+    <string name="discard_text">Въведеното няма да бъде запазено.</string>
+    <string name="discard">Не запазвай</string>
+    <string name="keep_editing">Продължи редакцията</string>
+    <string name="error_required">Задължително поле</string>
+    <string name="error_number">Невалидно число</string>
+    <string name="error_quantity">Въведете количество над нула</string>
+    <string name="error_energy">Изберете поне едно</string>
+    <string name="error_year">Проверете годината</string>
+    <string name="error_service_items">Изберете поне една дейност</string>
+    <string name="error_due">Въведете дата или километри за следващия път</string>
+
+    <!-- Units -->
+    <string name="unit_km">км</string>
+    <string name="unit_litre">л</string>
+    <string name="unit_kwh">kWh</string>
+    <string name="unit_kg">кг</string>
+    <string name="km_value">%1$s км</string>
+    <string name="litres_per_100">%1$s л/100 км</string>
+    <string name="kwh_per_100">%1$s kWh/100 км</string>
+    <string name="kg_per_100">%1$s кг/100 км</string>
+
+    <!-- Energy types -->
+    <string name="energy_petrol">Бензин</string>
+    <string name="energy_diesel">Дизел</string>
+    <string name="energy_lpg">Газ (LPG)</string>
+    <string name="energy_cng">Метан (CNG)</string>
+    <string name="energy_electric">Ток</string>
+
+    <!-- Entry types -->
+    <string name="type_fuel">Зареждане</string>
+    <string name="type_service">Обслужване</string>
+    <string name="type_repair">Ремонт</string>
+    <string name="type_tires">Гуми</string>
+    <string name="type_expense">Разход</string>
+    <string name="type_odometer">Километраж</string>
+
+    <!-- Service items -->
+    <string name="item_engine_oil">Двигателно масло</string>
+    <string name="item_oil_filter">Маслен филтър</string>
+    <string name="item_air_filter">Въздушен филтър</string>
+    <string name="item_cabin_filter">Филтър купе</string>
+    <string name="item_fuel_filter">Горивен филтър</string>
+    <string name="item_spark_plugs">Свещи</string>
+    <string name="item_timing_belt">Ангренажен ремък</string>
+    <string name="item_brake_pads">Накладки</string>
+    <string name="item_brake_discs">Спирачни дискове</string>
+    <string name="item_brake_fluid">Спирачна течност</string>
+    <string name="item_coolant">Антифриз</string>
+    <string name="item_transmission_oil">Масло скоростна кутия</string>
+    <string name="item_battery">Акумулатор</string>
+    <string name="item_lpg_filters">Филтри газова уредба</string>
+
+    <!-- Expense categories -->
+    <string name="cat_insurance_liability">Гражданска отговорност</string>
+    <string name="cat_insurance_casco">Каско</string>
+    <string name="cat_vignette">Винетка</string>
+    <string name="cat_road_tax">Данък МПС</string>
+    <string name="cat_inspection">Технически преглед (ГТП)</string>
+    <string name="cat_wash">Автомивка</string>
+    <string name="cat_parking">Паркиране</string>
+    <string name="cat_fine">Глоба</string>
+    <string name="cat_toll">Пътна такса</string>
+    <string name="cat_accessories">Аксесоари</string>
+    <string name="cat_other_expense">Друг разход</string>
+
+    <!-- Garage and car -->
+    <string name="garage">Гараж</string>
+    <string name="garage_empty">Още няма автомобили</string>
+    <string name="garage_empty_hint">Добавете първия си автомобил, за да започнете дневника.</string>
+    <string name="add_car">Добави автомобил</string>
+    <string name="edit_car">Редакция на автомобила</string>
+    <string name="delete_car">Изтриване на автомобила</string>
+    <string name="delete_car_text">„%1$s“ ще бъде изтрит заедно с всички записи, снимки и напомняния. Това не може да се отмени. Ако искате само да го скриете, архивирайте го.</string>
+    <string name="archive">Архивирай</string>
+    <string name="unarchive">Върни от архива</string>
+    <string name="show_archived">Покажи архивираните (%1$d)</string>
+    <string name="hide_archived">Скрий архивираните (%1$d)</string>
+    <string name="more_for">Още опции за %1$s</string>
+    <string name="car_name">Име</string>
+    <string name="car_name_hint">Както го наричате, например „Голфът“</string>
+    <string name="initial_odometer">Начален километраж</string>
+    <string name="initial_odometer_hint">Показанието в деня, в който започвате дневника</string>
+    <string name="energy_types">Зарежда се с</string>
+    <string name="energy_types_hint">Изберете всичко, с което зареждате. Хибрид без кабел е само бензин.</string>
+    <string name="make">Марка</string>
+    <string name="model">Модел</string>
+    <string name="year">Година</string>
+    <string name="plate">Регистрационен номер</string>
+    <string name="vin">VIN (номер на рама)</string>
+    <string name="tank_capacity">Обем на резервоара</string>
+    <string name="lpg_tank_capacity">Обем на газовата бутилка</string>
+    <string name="battery_capacity">Капацитет на батерията</string>
+
+    <!-- Photos -->
+    <string name="photos">Снимки</string>
+    <string name="take_photo">Камера</string>
+    <string name="choose_photo">Галерия</string>
+    <string name="remove_photo">Премахни снимката</string>
+    <string name="photo_number">Снимка %1$d</string>
+    <string name="photo_failed">Снимката не можа да бъде добавена.</string>
+    <string name="no_camera">Не е намерено приложение за камера.</string>
+    <string name="has_photos">Има снимки</string>
+
+    <!-- Tabs and dashboard -->
+    <string name="tab_dashboard">Табло</string>
+    <string name="tab_history">История</string>
+    <string name="tab_stats">Статистика</string>
+    <string name="tab_reminders">Напомняния</string>
+    <string name="current_odometer">Текущ километраж</string>
+    <string name="upcoming_reminders">Изисква внимание</string>
+    <string name="see_all">Виж всички</string>
+    <string name="consumption">Разход на гориво</string>
+    <string name="consumption_empty">Показва се след две зареждания до горе.</string>
+    <string name="average_of">%1$s, средно</string>
+    <string name="last_of">%1$s, последно</string>
+    <string name="cost_per_100_of">%1$s, цена за 100 км</string>
+    <string name="cost_per_100_combined">Общо цена за 100 км</string>
+    <string name="costs">Разходи</string>
+    <string name="this_month">Този месец</string>
+    <string name="this_year">Тази година</string>
+    <string name="last_year">Миналата година</string>
+    <string name="cost_per_km">Цена на километър</string>
+    <string name="mounted_set">Монтирани: %1$s (%2$s)</string>
+    <string name="no_mounted_set">Още няма записан монтиран комплект.</string>
+
+    <!-- History -->
+    <string name="history_empty">Още няма записи</string>
+    <string name="history_empty_hint">Добавете зареждане, обслужване или разход с бутона долу.</string>
+    <string name="nothing_found">Няма резултати</string>
+    <string name="nothing_found_hint">Опитайте с други думи или филтри.</string>
+    <string name="range_all">От началото</string>
+    <string name="last_12_months">Последните 12 месеца</string>
+    <string name="range_custom">Избор на дати</string>
+
+    <!-- Entry form -->
+    <string name="add_entry">Добави запис</string>
+    <string name="new_entry">Нов запис</string>
+    <string name="edit_entry">Редакция на запис</string>
+    <string name="delete_entry">Изтриване на записа</string>
+    <string name="delete_entry_text">Записът и снимките към него ще бъдат изтрити. Това не може да се отмени.</string>
+    <string name="odometer">Километраж</string>
+    <string name="odometer_hint">Последно известен: %1$s</string>
+    <string name="check_odometer">Проверете километража</string>
+    <string name="odometer_lower">За по-ранна дата вече има %1$s, което е повече от въведеното.</string>
+    <string name="odometer_higher">За по-късна дата има %1$s, което е по-малко от въведеното.</string>
+    <string name="save_anyway">Запази въпреки това</string>
+    <string name="correct_it">Поправи</string>
+    <string name="quantity">Количество</string>
+    <string name="unit_price">Единична цена</string>
+    <string name="total_cost">Обща цена</string>
+    <string name="fuel_triad_hint">Въведете две от трите, третото се изчислява.</string>
+    <string name="full_tank">Заредено до горе</string>
+    <string name="full_tank_hint">Разходът се измерва между две пълни зареждания.</string>
+    <string name="missed_previous">Пропуснато е предишно зареждане</string>
+    <string name="missed_previous_hint">Този участък няма да влезе в изчислението на разхода.</string>
+    <string name="station">Бензиностанция</string>
+    <string name="what_was_done">Какво е направено</string>
+    <string name="item_details">%1$s: подробности</string>
+    <string name="oil_brand">Марка масло</string>
+    <string name="oil_viscosity">Вискозитет, например 5W-30</string>
+    <string name="shop">Сервиз</string>
+    <string name="repair_description">Какво е ремонтирано</string>
+    <string name="parts">Части</string>
+    <string name="category">Категория</string>
+    <string name="tire_action">Какво е направено</string>
+    <string name="tire_swap">Смяна с друг комплект</string>
+    <string name="tire_new_set">Монтиран нов комплект</string>
+    <string name="tire_rotation">Размяна на местата</string>
+    <string name="tire_repair">Ремонт на гума</string>
+    <string name="tire_set">Комплект гуми</string>
+    <string name="tire_set_hint">При смяна или нов комплект изберете този, който се монтира.</string>
+    <string name="manage_tire_sets">Управление на комплектите</string>
+    <string name="note">Бележка</string>
+    <string name="mark_done_title">Отбелязване на напомняния?</string>
+    <string name="mark_done_text">Този запис изглежда ги изпълнява. Следващият срок ще бъде обновен.</string>
+
+    <!-- Statistics -->
+    <string name="stats_empty">Още няма статистика</string>
+    <string name="stats_empty_hint">Графиките се появяват, след като добавите записи.</string>
+    <string name="summary">Обобщение</string>
+    <string name="total_distance">Изминати</string>
+    <string name="consumption_over_time">Разход във времето</string>
+    <string name="chart_needs_data">За графика са нужни поне три пълни зареждания в различни дни.</string>
+    <string name="monthly_costs">Разходи по месеци</string>
+    <string name="costs_by_category">Разходи по категории</string>
+    <string name="costs_by_year">Разходи по години</string>
+
+    <!-- Reminders -->
+    <string name="add_reminder">Добави напомняне</string>
+    <string name="edit_reminder">Редакция на напомняне</string>
+    <string name="delete_reminder">Изтриване на напомнянето</string>
+    <string name="delete_reminder_text">„%1$s“ ще бъде изтрито.</string>
+    <string name="reminders_empty">Още няма напомняния</string>
+    <string name="reminders_empty_hint">Добавете за смяна на масло, технически преглед или застраховка.</string>
+    <string name="custom_reminder">Собствено напомняне</string>
+    <string name="reminder_enabled">Напомнянето е включено</string>
+    <string name="reminder_off">Изключено</string>
+    <string name="repeat">Повтаря се</string>
+    <string name="repeat_hint">Оставете двете празни за еднократно напомняне. При попълнени и двете важи това, което настъпи първо.</string>
+    <string name="interval_km">На всеки (км)</string>
+    <string name="interval_months">На всеки (месеци)</string>
+    <string name="fixed_date">Винаги на една и съща дата</string>
+    <string name="fixed_date_hint">Например зимни гуми на 15 ноември, независимо кога сте ги сменили предния път.</string>
+    <string name="last_done">Последно направено</string>
+    <string name="next_due">Следващ път</string>
+    <string name="next_due_hint">Попълва се от „последно направено“ и интервала. Можете да го промените.</string>
+    <string name="notify_me">Извести ме</string>
+    <string name="notify_days">Дни по-рано</string>
+    <string name="notify_km">Километри по-рано</string>
+    <string name="linked_to">Свързано с</string>
+    <string name="linked_to_hint">Когато запишете това, приложението ще предложи да отбележи напомнянето като изпълнено.</string>
+    <string name="service_item">Дейност при обслужване</string>
+    <string name="expense_category">Категория разход</string>
+    <string name="due_at">Срок: %1$s</string>
+    <string name="estimated_at">Очаквано: %1$s</string>
+    <string name="snoozed">Отложено</string>
+    <string name="overdue_by">просрочено с %1$s</string>
+    <string name="due_today">срокът е днес</string>
+    <string name="time_left">остават %1$s</string>
+    <string name="with_estimate">%1$s (≈ %2$s)</string>
+    <string name="no_due_set">Няма зададен срок</string>
+    <string name="action_done">Готово</string>
+    <string name="action_snooze">Отложи</string>
+    <string name="snooze_day">1 ден</string>
+    <string name="snooze_week">1 седмица</string>
+    <string name="done_text">Да се отбележи ли като направено днес на %1$s?</string>
+    <string name="done_linked_text">Добавете запис с цена и подробности или само отбележете като направено днес на %1$s.</string>
+    <string name="just_mark_done">Само отбележи</string>
+    <string name="notifications_title">Разрешете известията</string>
+    <string name="notifications_text">LocAuto има нужда от разрешение, за да ви извести, когато наближи срок. Без него ще виждате напомнянията само в приложението.</string>
+    <string name="template_oil">Масло и маслен филтър</string>
+    <string name="template_inspection">Технически преглед (ГТП)</string>
+    <string name="template_liability">Гражданска отговорност</string>
+    <string name="template_vignette">Винетка</string>
+    <string name="template_road_tax">Данък МПС</string>
+    <string name="template_winter_tires">Слагане на зимни гуми</string>
+    <string name="template_summer_tires">Слагане на летни гуми</string>
+    <string name="template_timing_belt">Ангренажен ремък</string>
+    <string name="template_lpg_filters">Филтри газова уредба</string>
+
+    <!-- Tire sets -->
+    <string name="tire_sets">Комплекти гуми</string>
+    <string name="tire_sets_empty">Още няма комплекти гуми</string>
+    <string name="tire_sets_empty_hint">Добавете комплектите си, за да виждате колко км е изминал всеки.</string>
+    <string name="add_tire_set">Добави комплект</string>
+    <string name="edit_tire_set">Редакция на комплект</string>
+    <string name="delete_tire_set">Изтриване на комплект</string>
+    <string name="delete_tire_set_text">„%1$s“ ще бъде изтрит. Записите, в които участва, остават.</string>
+    <string name="season_summer">Летни</string>
+    <string name="season_winter">Зимни</string>
+    <string name="season_all">Всесезонни</string>
+    <string name="tire_brand">Марка</string>
+    <string name="tire_size">Размер</string>
+    <string name="dot_year">Година на производство (DOT)</string>
+    <string name="tire_set_active">Използва се</string>
+    <string name="tire_set_inactive">Вече не се използва</string>
+    <string name="km_on_set">Изминати: %1$s</string>
+    <string name="mounted_now">Монтирани в момента</string>
+
+    <!-- Settings -->
+    <string name="settings">Настройки</string>
+    <string name="appearance">Изглед и език</string>
+    <string name="theme">Тема</string>
+    <string name="theme_system">Системна</string>
+    <string name="theme_light">Светла</string>
+    <string name="theme_dark">Тъмна</string>
+    <string name="dynamic_colors">Динамични цветове</string>
+    <string name="dynamic_colors_hint">Цветовете следват тапета ви</string>
+    <string name="language">Език</string>
+    <string name="language_system">Системен</string>
+    <string name="language_english">English</string>
+    <string name="language_bulgarian">Български</string>
+    <string name="about">За приложението</string>
+    <string name="version">Версия</string>
+    <string name="about_text">Данните ви остават в този телефон. Приложението няма достъп до интернет.</string>
+
+    <!-- Backup -->
+    <string name="auto_backup">Автоматично архивиране</string>
+    <string name="auto_backup_intro">Изберете къде да се пази копие на данните, за да не ги загубите заедно с телефона.</string>
+    <string name="backup_folder">Папка</string>
+    <string name="backup_file">Файл</string>
+    <string name="choose_folder">Избери папка за архив</string>
+    <string name="choose_file">Ползвай един файл (Google Drive)</string>
+    <string name="drive_note">В папка се пазят няколко копия. Ако Google Drive не се появи при избора на папка, ползвайте един файл: той се презаписва всеки път. Drive го качва, когато телефонът е онлайн.</string>
+    <string name="no_backup_yet">Още няма архив</string>
+    <string name="last_backup_ok">Последен архив: %1$s, успешен</string>
+    <string name="last_backup_failed">Последен архив: %1$s, неуспешен. %2$s</string>
+    <string name="frequency_off">Изключено</string>
+    <string name="frequency_daily">Всеки ден</string>
+    <string name="frequency_weekly">Всяка седмица</string>
+    <string name="backups_to_keep">Брой пазени копия</string>
+    <string name="backup_now">Архивирай сега</string>
+    <string name="stop_backup">Спри ползването</string>
+    <string name="manual_backup">Ръчно архивиране</string>
+    <string name="export_backup">Запази архив</string>
+    <string name="import_backup">Възстанови от архив</string>
+    <string name="undo_import">Върни данните отпреди последното възстановяване</string>
+    <string name="backup_done">Архивът е запазен.</string>
+    <string name="import_done">Данните са възстановени.</string>
+    <string name="import_title">Възстановяване от този архив?</string>
+    <string name="import_preview">Създаден на: %1$s\nАвтомобили: %2$d\nЗаписи: %3$d\nСнимки: %4$d</string>
+    <string name="import_missing_photos">Липсващи снимки в архива: %1$d</string>
+    <string name="import_warning">Всички текущи данни ще бъдат заменени. Преди това в телефона се пази предпазно копие.</string>
+    <string name="replace_data">Замени</string>
+    <string name="backup_failed_title">Автоматичното архивиране не успя</string>
+    <string name="backup_error_not_a_backup">Този файл не е валиден архив на LocAuto. Нищо не е променено.</string>
+    <string name="backup_error_newer">Този архив е създаден с по-нова версия. Първо обновете приложението.</string>
+    <string name="backup_error_permission">Вече няма достъп до мястото за архив. Изберете го отново в Настройки.</string>
+    <string name="backup_error_write">Архивът не можа да бъде записан.</string>
+    <string name="backup_error_read">Файлът не можа да бъде прочетен.</string>
+    <string name="backup_target_not_supported">Това място не позволява автоматично архивиране. Изберете друго.</string>
+    <string name="no_file_picker">Не е намерено приложение за избор на файлове.</string>
+    <string name="channel_reminders">Напомняния</string>
+    <string name="channel_backup">Проблеми с архивирането</string>
+    <plurals name="days">
+        <item quantity="one">%1$s ден</item>
+        <item quantity="other">%1$s дни</item>
+    </plurals>
+</resources>

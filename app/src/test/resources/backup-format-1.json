@@ -1,0 +1,16 @@
+{
+  "vehicles": [{"id": 1, "name": "Golf", "make": "VW", "model": "Golf", "year": 2015, "plate": null, "vin": null, "photoPath": "car.jpg", "initialOdometer": 100000, "energyTypes": ["PETROL", "LPG"], "tankCapacityMilli": 50000, "lpgTankCapacityMilli": null, "batteryCapacityMilli": null, "archived": false, "createdAt": 1760000000123}],
+  "entries": [
+    {"id": 1, "vehicleId": 1, "type": "FUEL", "date": 20458, "odometer": 100400, "totalCost": 5956, "note": "x", "createdAt": 1760000000123, "updatedAt": 1760000000123},
+    {"id": 2, "vehicleId": 1, "type": "SERVICE", "date": 20459, "odometer": 101000, "totalCost": 15000, "note": null, "createdAt": 1760000000123, "updatedAt": 1760000000123}
+  ],
+  "fuel": [{"entryId": 1, "energyType": "PETROL", "quantityMilli": 40123, "unitPrice": 149, "isFull": true, "missedPrevious": false, "station": "OMV"}],
+  "services": [{"entryId": 2, "shop": "Bosch"}],
+  "serviceItems": [{"id": 1, "entryId": 2, "kind": "ENGINE_OIL", "details": null, "oilBrand": "Motul", "oilViscosity": "5W-30", "oilQuantityMilli": 4300}],
+  "repairs": [],
+  "tireSets": [{"id": 1, "vehicleId": 1, "name": "Winter", "season": "WINTER", "brand": null, "size": null, "dotYear": null, "active": true}],
+  "tires": [],
+  "expenses": [],
+  "attachments": [],
+  "reminders": [{"id": 1, "vehicleId": 1, "title": "Oil", "linkedServiceItem": "ENGINE_OIL", "linkedExpenseCategory": null, "intervalKm": 15000, "intervalMonths": 12, "dueDate": 20824, "dueOdometer": 116000, "lastDoneDate": 20459, "lastDoneOdometer": 101000, "notifyDaysBefore": 14, "notifyKmBefore": 1000, "enabled": true, "snoozedUntil": null, "snoozedUntilOdometer": null, "fixedDate": false}]
+}

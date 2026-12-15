@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">LocAuto</string>
+
+    <!-- General -->
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="back">Back</string>
+    <string name="clear">Clear</string>
+    <string name="close">Close</string>
+    <string name="all">All</string>
+    <string name="other">Other</string>
+    <string name="name">Name</string>
+    <string name="title">Title</string>
+    <string name="date">Date</string>
+    <string name="search">Search</string>
+    <string name="nothing_selected">Not selected</string>
+    <string name="not_now">Not now</string>
+    <string name="no_thanks">No</string>
+    <string name="allow">Continue</string>
+    <string name="fix_errors">Please correct the fields marked in red.</string>
+    <string name="discard_title">Discard changes?</string>
+    <string name="discard_text">What you entered will not be saved.</string>
+    <string name="discard">Discard</string>
+    <string name="keep_editing">Keep editing</string>
+    <string name="error_required">Required</string>
+    <string name="error_number">Not a valid number</string>
+    <string name="error_quantity">Enter a quantity above zero</string>
+    <string name="error_energy">Choose at least one</string>
+    <string name="error_year">Check the year</string>
+    <string name="error_service_items">Choose at least one item</string>
+    <string name="error_due">Enter a date or km for the next time</string>
+
+    <!-- Units -->
+    <string name="unit_km">km</string>
+    <string name="unit_litre">L</string>
+    <string name="unit_kwh">kWh</string>
+    <string name="unit_kg">kg</string>
+    <string name="km_value">%1$s km</string>
+    <string name="litres_per_100">%1$s L/100 km</string>
+    <string name="kwh_per_100">%1$s kWh/100 km</string>
+    <string name="kg_per_100">%1$s kg/100 km</string>
+
+    <!-- Energy types -->
+    <string name="energy_petrol">Petrol</string>
+    <string name="energy_diesel">Diesel</string>
+    <string name="energy_lpg">LPG</string>
+    <string name="energy_cng">CNG</string>
+    <string name="energy_electric">Electricity</string>
+
+    <!-- Entry types -->
+    <string name="type_fuel">Fuel</string>
+    <string name="type_service">Service</string>
+    <string name="type_repair">Repair</string>
+    <string name="type_tires">Tires</string>
+    <string name="type_expense">Expense</string>
+    <string name="type_odometer">Odometer</string>
+
+    <!-- Service items -->
+    <string name="item_engine_oil">Engine oil</string>
+    <string name="item_oil_filter">Oil filter</string>
+    <string name="item_air_filter">Air filter</string>
+    <string name="item_cabin_filter">Cabin filter</string>
+    <string name="item_fuel_filter">Fuel filter</string>
+    <string name="item_spark_plugs">Spark plugs</string>
+    <string name="item_timing_belt">Timing belt</string>
+    <string name="item_brake_pads">Brake pads</string>
+    <string name="item_brake_discs">Brake discs</string>
+    <string name="item_brake_fluid">Brake fluid</string>
+    <string name="item_coolant">Coolant</string>
+    <string name="item_transmission_oil">Transmission oil</string>
+    <string name="item_battery">Battery</string>
+    <string name="item_lpg_filters">LPG filters</string>
+
+    <!-- Expense categories -->
+    <string name="cat_insurance_liability">Liability insurance</string>
+    <string name="cat_insurance_casco">Casco insurance</string>
+    <string name="cat_vignette">Vignette</string>
+    <string name="cat_road_tax">Road tax</string>
+    <string name="cat_inspection">Technical inspection</string>
+    <string name="cat_wash">Car wash</string>
+    <string name="cat_parking">Parking</string>
+    <string name="cat_fine">Fine</string>
+    <string name="cat_toll">Toll</string>
+    <string name="cat_accessories">Accessories</string>
+    <string name="cat_other_expense">Other expense</string>
+
+    <!-- Garage and car -->
+    <string name="garage">Garage</string>
+    <string name="garage_empty">No cars yet</string>
+    <string name="garage_empty_hint">Add your first car to start the logbook.</string>
+    <string name="add_car">Add car</string>
+    <string name="edit_car">Edit car</string>
+    <string name="delete_car">Delete car</string>
+    <string name="delete_car_text">“%1$s” will be deleted with all its entries, photos and reminders. This cannot be undone. To only hide the car, archive it instead.</string>
+    <string name="archive">Archive</string>
+    <string name="unarchive">Unarchive</string>
+    <string name="show_archived">Show archived (%1$d)</string>
+    <string name="hide_archived">Hide archived (%1$d)</string>
+    <string name="more_for">More options for %1$s</string>
+    <string name="car_name">Name</string>
+    <string name="car_name_hint">How you call it, for example “The Golf”</string>
+    <string name="initial_odometer">Odometer at the start</string>
+    <string name="initial_odometer_hint">The reading on the day you start the logbook</string>
+    <string name="energy_types">Runs on</string>
+    <string name="energy_types_hint">Choose all that you fill or charge. A hybrid without a plug is just petrol.</string>
+    <string name="make">Make</string>
+    <string name="model">Model</string>
+    <string name="year">Year</string>
+    <string name="plate">License plate</string>
+    <string name="vin">VIN</string>
+    <string name="tank_capacity">Tank capacity</string>
+    <string name="lpg_tank_capacity">LPG tank capacity</string>
+    <string name="battery_capacity">Battery capacity</string>
+
+    <!-- Photos -->
+    <string name="photos">Photos</string>
+    <string name="take_photo">Camera</string>
+    <string name="choose_photo">Gallery</string>
+    <string name="remove_photo">Remove photo</string>
+    <string name="photo_number">Photo %1$d</string>
+    <string name="photo_failed">The photo could not be added.</string>
+    <string name="no_camera">No camera app was found.</string>
+    <string name="has_photos">Has photos</string>
+
+    <!-- Tabs and dashboard -->
+    <string name="tab_dashboard">Overview</string>
+    <string name="tab_history">History</string>
+    <string name="tab_stats">Stats</string>
+    <string name="tab_reminders">Reminders</string>
+    <string name="current_odometer">Current odometer</string>
+    <string name="upcoming_reminders">Needs attention</string>
+    <string name="see_all">See all</string>
+    <string name="consumption">Consumption</string>
+    <string name="consumption_empty">Shown after two full fills.</string>
+    <string name="average_of">%1$s, average</string>
+    <string name="last_of">%1$s, last</string>
+    <string name="cost_per_100_of">%1$s, cost per 100 km</string>
+    <string name="cost_per_100_combined">Combined cost per 100 km</string>
+    <string name="costs">Costs</string>
+    <string name="this_month">This month</string>
+    <string name="this_year">This year</string>
+    <string name="last_year">Last year</string>
+    <string name="cost_per_km">Cost per km</string>
+    <string name="mounted_set">Mounted: %1$s (%2$s)</string>
+    <string name="no_mounted_set">No mounted set recorded yet.</string>
+
+    <!-- History -->
+    <string name="history_empty">No entries yet</string>
+    <string name="history_empty_hint">Add a fuel fill, a service or an expense with the button below.</string>
+    <string name="nothing_found">Nothing found</string>
+    <string name="nothing_found_hint">Try other words or filters.</string>
+    <string name="range_all">All time</string>
+    <string name="last_12_months">Last 12 months</string>
+    <string name="range_custom">Choose dates</string>
+
+    <!-- Entry form -->
+    <string name="add_entry">Add entry</string>
+    <string name="new_entry">New entry</string>
+    <string name="edit_entry">Edit entry</string>
+    <string name="delete_entry">Delete entry</string>
+    <string name="delete_entry_text">The entry and its photos will be deleted. This cannot be undone.</string>
+    <string name="odometer">Odometer</string>
+    <string name="odometer_hint">Last known: %1$s</string>
+    <string name="check_odometer">Check the odometer</string>
+    <string name="odometer_lower">An earlier date already has %1$s, which is more than you entered.</string>
+    <string name="odometer_higher">A later date has %1$s, which is less than you entered.</string>
+    <string name="save_anyway">Save anyway</string>
+    <string name="correct_it">Correct it</string>
+    <string name="quantity">Quantity</string>
+    <string name="unit_price">Unit price</string>
+    <string name="total_cost">Total cost</string>
+    <string name="fuel_triad_hint">Enter any two, the third is calculated.</string>
+    <string name="full_tank">Filled to full</string>
+    <string name="full_tank_hint">Consumption is measured between two full fills.</string>
+    <string name="missed_previous">A fill before this one is missing</string>
+    <string name="missed_previous_hint">That stretch will be left out of the consumption.</string>
+    <string name="station">Station</string>
+    <string name="what_was_done">What was done</string>
+    <string name="item_details">%1$s: details</string>
+    <string name="oil_brand">Oil brand</string>
+    <string name="oil_viscosity">Viscosity, for example 5W-30</string>
+    <string name="shop">Workshop</string>
+    <string name="repair_description">What was repaired</string>
+    <string name="parts">Parts</string>
+    <string name="category">Category</string>
+    <string name="tire_action">What was done</string>
+    <string name="tire_swap">Swapped to another set</string>
+    <string name="tire_new_set">New set mounted</string>
+    <string name="tire_rotation">Rotation</string>
+    <string name="tire_repair">Tire repair</string>
+    <string name="tire_set">Tire set</string>
+    <string name="tire_set_hint">For a swap or a new set, choose the set that goes on the car.</string>
+    <string name="manage_tire_sets">Manage tire sets</string>
+    <string name="note">Note</string>
+    <string name="mark_done_title">Mark reminders as done?</string>
+    <string name="mark_done_text">This entry seems to complete them. The next due date will be updated.</string>
+
+    <!-- Statistics -->
+    <string name="stats_empty">No statistics yet</string>
+    <string name="stats_empty_hint">Charts appear once you add entries.</string>
+    <string name="summary">Summary</string>
+    <string name="total_distance">Distance</string>
+    <string name="consumption_over_time">Consumption over time</string>
+    <string name="chart_needs_data">At least three full fills on different days are needed for a chart.</string>
+    <string name="monthly_costs">Monthly costs</string>
+    <string name="costs_by_category">Costs by category</string>
+    <string name="costs_by_year">Costs by year</string>
+
+    <!-- Reminders -->
+    <string name="add_reminder">Add reminder</string>
+    <string name="edit_reminder">Edit reminder</string>
+    <string name="delete_reminder">Delete reminder</string>
+    <string name="delete_reminder_text">“%1$s” will be deleted.</string>
+    <string name="reminders_empty">No reminders yet</string>
+    <string name="reminders_empty_hint">Add one for the oil change, the inspection or the insurance.</string>
+    <string name="custom_reminder">Custom reminder</string>
+    <string name="reminder_enabled">Reminder is on</string>
+    <string name="reminder_off">Off</string>
+    <string name="repeat">Repeats</string>
+    <string name="repeat_hint">Leave both empty for a one-time reminder. With both, whichever comes first counts.</string>
+    <string name="interval_km">Every (km)</string>
+    <string name="interval_months">Every (months)</string>
+    <string name="fixed_date">Always on the same date</string>
+    <string name="fixed_date_hint">For example winter tires on 15 November, no matter when you did it last time.</string>
+    <string name="last_done">Last done</string>
+    <string name="next_due">Next time</string>
+    <string name="next_due_hint">Filled in from “last done” and the interval. You can change it.</string>
+    <string name="notify_me">Notify me</string>
+    <string name="notify_days">Days before</string>
+    <string name="notify_km">Km before</string>
+    <string name="linked_to">Linked to</string>
+    <string name="linked_to_hint">When you log this, the app offers to mark the reminder as done.</string>
+    <string name="service_item">Service item</string>
+    <string name="expense_category">Expense category</string>
+    <string name="due_at">Due: %1$s</string>
+    <string name="estimated_at">Estimated: %1$s</string>
+    <string name="snoozed">Snoozed</string>
+    <string name="overdue_by">%1$s overdue</string>
+    <string name="due_today">due today</string>
+    <string name="time_left">%1$s left</string>
+    <string name="with_estimate">%1$s (≈ %2$s)</string>
+    <string name="no_due_set">No due date set</string>
+    <string name="action_done">Done</string>
+    <string name="action_snooze">Snooze</string>
+    <string name="snooze_day">1 day</string>
+    <string name="snooze_week">1 week</string>
+    <string name="done_text">Mark as done today at %1$s?</string>
+    <string name="done_linked_text">Add an entry with the cost and details, or just mark it as done today at %1$s.</string>
+    <string name="just_mark_done">Just mark done</string>
+    <string name="notifications_title">Allow notifications</string>
+    <string name="notifications_text">LocAuto needs your permission to notify you when a reminder is due. Without it you will see reminders only inside the app.</string>
+    <string name="template_oil">Oil and oil filter</string>
+    <string name="template_inspection">Technical inspection</string>
+    <string name="template_liability">Liability insurance</string>
+    <string name="template_vignette">Vignette</string>
+    <string name="template_road_tax">Road tax</string>
+    <string name="template_winter_tires">Winter tires on</string>
+    <string name="template_summer_tires">Summer tires on</string>
+    <string name="template_timing_belt">Timing belt</string>
+    <string name="template_lpg_filters">LPG filters</string>
+
+    <!-- Tire sets -->
+    <string name="tire_sets">Tire sets</string>
+    <string name="tire_sets_empty">No tire sets yet</string>
+    <string name="tire_sets_empty_hint">Add your sets to see how many km each has done.</string>
+    <string name="add_tire_set">Add set</string>
+    <string name="edit_tire_set">Edit set</string>
+    <string name="delete_tire_set">Delete set</string>
+    <string name="delete_tire_set_text">“%1$s” will be deleted. Entries that mention it stay.</string>
+    <string name="season_summer">Summer</string>
+    <string name="season_winter">Winter</string>
+    <string name="season_all">All-season</string>
+    <string name="tire_brand">Brand</string>
+    <string name="tire_size">Size</string>
+    <string name="dot_year">Year made (DOT)</string>
+    <string name="tire_set_active">In use</string>
+    <string name="tire_set_inactive">No longer in use</string>
+    <string name="km_on_set">Driven: %1$s</string>
+    <string name="mounted_now">On the car now</string>
+
+    <!-- Settings -->
+    <string name="settings">Settings</string>
+    <string name="appearance">Appearance and language</string>
+    <string name="theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="dynamic_colors">Dynamic colors</string>
+    <string name="dynamic_colors_hint">Colors follow your wallpaper</string>
+    <string name="language">Language</string>
+    <string name="language_system">System</string>
+    <string name="language_english">English</string>
+    <string name="language_bulgarian">Български</string>
+    <string name="about">About</string>
+    <string name="version">Version</string>
+    <string name="about_text">Your data stays on this phone. The app has no internet access.</string>
+
+    <!-- Backup -->
+    <string name="auto_backup">Automatic backup</string>
+    <string name="auto_backup_intro">Choose where to keep a copy of your data, so you do not lose it with the phone.</string>
+    <string name="backup_folder">Folder</string>
+    <string name="backup_file">File</string>
+    <string name="choose_folder">Choose backup folder</string>
+    <string name="choose_file">Use one file (Google Drive)</string>
+    <string name="drive_note">A folder keeps several copies. If Google Drive does not appear when choosing a folder, use one file: it is overwritten every time. Drive uploads it when the phone is online.</string>
+    <string name="no_backup_yet">No backup yet</string>
+    <string name="last_backup_ok">Last backup: %1$s, OK</string>
+    <string name="last_backup_failed">Last backup: %1$s, failed. %2$s</string>
+    <string name="frequency_off">Off</string>
+    <string name="frequency_daily">Daily</string>
+    <string name="frequency_weekly">Weekly</string>
+    <string name="backups_to_keep">Copies to keep</string>
+    <string name="backup_now">Back up now</string>
+    <string name="stop_backup">Stop using</string>
+    <string name="manual_backup">Manual backup</string>
+    <string name="export_backup">Save a backup</string>
+    <string name="import_backup">Restore from a backup</string>
+    <string name="undo_import">Go back to the data before the last restore</string>
+    <string name="backup_done">Backup saved.</string>
+    <string name="import_done">Data restored.</string>
+    <string name="import_title">Restore this backup?</string>
+    <string name="import_preview">Made on: %1$s\nCars: %2$d\nEntries: %3$d\nPhotos: %4$d</string>
+    <string name="import_missing_photos">Photos missing from the backup: %1$d</string>
+    <string name="import_warning">All current data will be replaced. A safety copy of it is kept on the phone first.</string>
+    <string name="replace_data">Replace</string>
+    <string name="backup_failed_title">Automatic backup failed</string>
+    <string name="backup_error_not_a_backup">This file is not a valid LocAuto backup. Nothing was changed.</string>
+    <string name="backup_error_newer">This backup was made by a newer version. Update the app first.</string>
+    <string name="backup_error_permission">No access to the backup location any more. Choose it again in Settings.</string>
+    <string name="backup_error_write">The backup could not be written.</string>
+    <string name="backup_error_read">The file could not be read.</string>
+    <string name="backup_target_not_supported">This location does not allow automatic backup. Choose another one.</string>
+    <string name="no_file_picker">No app for choosing files was found.</string>
+    <string name="channel_reminders">Reminders</string>
+    <string name="channel_backup">Backup problems</string>
+    <plurals name="days">
+        <item quantity="one">%1$s day</item>
+        <item quantity="other">%1$s days</item>
+    </plurals>
+</resources>
